@@ -66,3 +66,18 @@ You can use Visual Studio’s Test Explorer or NUnit2’s GUI (v3 is still in de
 ## Adding Grid
 > Selenium-Grid allows you run your tests on different machines against different browsers in parallel. That is, running multiple tests at the same time against different machines running different browsers and operating systems. Essentially, Selenium-Grid support distributed test execution. It allows for running your tests in a distributed test execution environment.
 <br>http://www.seleniumhq.org/docs/07_selenium_grid.jsp#what-is-selenium-grid
+
+### Using Grid in Code
+1. In Visual Studio, open the project
+1. Open TestBase.cs
+   1.   Comment out the line that says driver = new ChromeDriver();
+1. Below that, paste in the following code:
+````cshrap
+Uri hub = new Uri("http://localhost:4444/wd/hub");
+DesiredCapabilities capabilities = DesiredCapabilities.Chrome();
+driver = new RemoteWebDriver(hub, capabilities);
+````
+1. Fix the missing assembly reference
+1. Save your work and close the TestBase.cs tab
+1. In Test Explorer, select Run All
+   1. If everything was setup correctly, your test should pass
